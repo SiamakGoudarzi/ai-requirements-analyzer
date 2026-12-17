@@ -1,254 +1,173 @@
+# User stories and acceptance criteria
 
-# User Stories and Acceptance Criteria
+These stories describe the analyst's workflow in the MVP. Acceptance criteria use Given/When/Then and will be used to prepare tests.
 
-## 1. Introduction
+## US-001 — Submit requirements
 
-This document defines the user stories and acceptance
-criteria for the AI Requirements Analyzer MVP.
+Related: FR-001, FR-002
 
-The user stories are derived from the functional requirements
-and the TO-BE business process model.
-
-Acceptance criteria are defined using the
-Given-When-Then format.
-
-## 2. User Stories
-
-### US-001: Submit and Validate Requirements
-
-**Related Requirements:** FR-001, FR-002
-
-**User Story:**
-
-As a Business Analyst,
-I want to submit unstructured business requirements,
-so that I can initiate an AI-assisted analysis.
-
-**Acceptance Criteria:**
+As a business analyst, I want to paste rough requirements into the application so I can start an analysis without preparing a separate document.
 
 ```gherkin
-Scenario: Submit valid input
-  Given the user has entered valid requirements
-  When the user starts the analysis
-  Then the system shall accept the input
-  And initiate the analysis request
+Scenario: Accept valid input
+  Given the analyst has entered valid text
+  When they start an analysis
+  Then the application accepts the input
+  And starts the analysis request
 
 Scenario: Reject empty input
-  Given the input field is empty or contains only whitespace
-  When the user starts the analysis
-  Then the system shall display a validation error
-  And no LLM API request shall be sent
+  Given the text is empty or contains only whitespace
+  When the analyst starts an analysis
+  Then a validation error is displayed
+  And no LLM API request is sent
 
-Scenario: Reject excessively long input
-  Given the input contains more than 5000 characters
-  When the user starts the analysis
-  Then the system shall display an input length error
-  And no LLM API request shall be sent
+Scenario: Reject excessive input
+  Given the text contains more than 5000 characters
+  When the analyst starts an analysis
+  Then an input length error is displayed
+  And no LLM API request is sent
 ```
 
-### US-002: Analyze Requirements Using AI
+## US-002 — Analyze and classify requirements
 
-**Related Requirements:** FR-003, FR-004
+Related: FR-003, FR-004
 
-**User Story:**
-
-As a Business Analyst,
-I want to analyze and classify requirements using AI,
-so that I can reduce manual analysis effort.
-
-**Acceptance Criteria:**
+As a business analyst, I want a first pass at identifying and classifying requirements so I spend less time sorting raw notes.
 
 ```gherkin
 Scenario: Classify requirements
-  Given valid business requirements have been submitted
-  And the LLM API returns a valid analysis response
-  When the system processes the response
-  Then the system shall present the extracted requirements
-  And each extracted requirement shall have a classification
+  Given valid input and a valid LLM response
+  When the application processes the response
+  Then extracted requirements are displayed
+  And each has a classification
 
-Scenario: Distinguish inferred requirements
-  Given an analysis response contains inferred requirements
-  When the system displays the results
-  Then inferred requirements shall be clearly identified
-  And shall not be presented as confirmed stakeholder needs
+Scenario: Identify inferred requirements
+  Given the response includes inferred requirements
+  When the results are displayed
+  Then inferred requirements are clearly marked
+  And are not presented as confirmed stakeholder needs
 ```
 
-### US-003: Generate User Stories and Acceptance Criteria
+## US-003 — Draft user stories and acceptance criteria
 
-**Related Requirements:** FR-005, FR-006
+Related: FR-005, FR-006
 
-**User Story:**
-
-As a Business Analyst,
-I want to generate draft user stories and acceptance criteria,
-so that I can prepare requirements for development and testing.
-
-**Acceptance Criteria:**
+As a business analyst, I want draft stories and acceptance criteria that I can refine with developers and testers.
 
 ```gherkin
 Scenario: Generate user stories
-  Given the input contains suitable user-related requirements
-  And the LLM API returns a valid analysis response
-  When the system displays the generated user stories
-  Then each story shall contain a role, goal, and business value
+  Given the input includes suitable user-related requirements
+  And the LLM returns a valid response
+  When generated stories are displayed
+  Then each story contains a role, goal and business value
 
-Scenario: Generate acceptance criteria
-  Given a user story has been generated
-  When the system displays its acceptance criteria
-  Then the criteria shall be associated with that user story
-  And shall be presented as draft suggestions
+Scenario: Display acceptance criteria
+  Given a story has been generated
+  When its acceptance criteria are displayed
+  Then the criteria are associated with that story
+  And are presented as drafts
 ```
 
-### US-004: Suggest Requirement Priorities
+## US-004 — Suggest priorities
 
-**Related Requirements:** FR-007
+Related: FR-007
 
-**User Story:**
-
-As a Business Analyst,
-I want to receive requirement prioritization suggestions,
-so that I can support project planning and stakeholder discussions.
-
-**Acceptance Criteria:**
+As a business analyst, I want suggested priorities to help me prepare planning discussions with stakeholders.
 
 ```gherkin
 Scenario: Display suggested priorities
-  Given requirements have been analyzed successfully
-  When the system displays their priorities
-  Then suggested priorities shall use MoSCoW categories
-  And each priority shall be presented as a suggestion
-  And insufficient information shall be identified
+  Given an analysis succeeded
+  When priorities are displayed
+  Then available suggestions use MoSCoW categories
+  And are labeled as suggestions
+  And insufficient information is indicated
 ```
 
-### US-005: Identify Requirement Quality Issues
+## US-005 — Identify quality issues
 
-**Related Requirements:** FR-008, FR-009, FR-010
+Related: FR-008, FR-009, FR-010
 
-**User Story:**
-
-As a Business Analyst,
-I want to identify ambiguous and incomplete requirements,
-so that I can clarify stakeholder needs before implementation.
-
-**Acceptance Criteria:**
+As a business analyst, I want to spot vague wording and missing details before requirements reach development.
 
 ```gherkin
-Scenario: Display identified ambiguities
+Scenario: Flag ambiguity
   Given the analysis identifies an ambiguous requirement
-  When the system displays the analysis results
-  Then the identified ambiguity shall be presented
-  And a related clarification question shall be provided
+  When the results are displayed
+  Then the ambiguity is shown
+  And a related clarification question is provided
 
-Scenario: Display missing information
-  Given the analysis identifies incomplete information
-  When the system displays the analysis results
-  Then the missing information shall be identified
-  And assumptions shall not be presented as confirmed facts
+Scenario: Flag missing information
+  Given the analysis identifies a gap
+  When the results are displayed
+  Then the missing information is indicated
+  And assumptions are not presented as facts
 ```
 
-### US-006: Validate and Display Analysis Results
+## US-006 — Review structured results
 
-**Related Requirements:** FR-011, FR-012
+Related: FR-011, FR-012
 
-**User Story:**
-
-As a Business Analyst,
-I want to view structured and validated analysis results,
-so that I can review requirements efficiently.
-
-**Acceptance Criteria:**
+As a business analyst, I want results organized in a consistent format so I can review them efficiently.
 
 ```gherkin
-Scenario: Display valid analysis results
-  Given the LLM API returns a schema-compliant response
-  When the system validates the response
-  Then the analysis results shall be displayed
-  And the results shall be organized into labeled sections
+Scenario: Display valid results
+  Given the model returns a schema-compliant response
+  When the backend validates it
+  Then results are displayed in labeled sections
 
-Scenario: Reject invalid analysis results
-  Given the LLM API returns a non-compliant response
-  When the system validates the response
-  Then the response shall be rejected
-  And the system shall display an error message
+Scenario: Reject invalid results
+  Given the model returns a response that does not match the schema
+  When the backend validates it
+  Then the response is rejected
+  And an error message is displayed
 ```
 
-### US-007: Revise and Approve Requirements
+## US-007 — Revise and approve requirements
 
-**Related Requirements:** FR-013, FR-014
+Related: FR-013, FR-014
 
-**User Story:**
-
-As a Business Analyst,
-I want to review, revise, and approve AI-generated requirements,
-so that I retain control over the final analysis results.
-
-**Acceptance Criteria:**
+As a business analyst, I want to review the draft, revise my input if needed and decide when the results are ready for approval.
 
 ```gherkin
-Scenario: Review draft requirements
-  Given a successful analysis has been completed
-  When the user views the results
-  Then the requirements shall have draft status
+Scenario: Review new results
+  Given an analysis has completed successfully
+  When the analyst views the results
+  Then the results have draft status
 
-Scenario: Approve requirements
-  Given the user has reviewed the analysis results
-  When the user explicitly approves the requirements
-  Then the results shall have approved status
-  And the status shall be maintained in the current session
+Scenario: Approve results
+  Given the analyst has reviewed the results
+  When they explicitly approve them
+  Then the results have approved status in the current session
 
-Scenario: Revise requirements
-  Given the user has received analysis results
-  When the user modifies the input and starts a new analysis
-  Then the previous approval shall not apply to the new results
-  And the newly generated results shall have draft status
+Scenario: Reanalyze revised input
+  Given the analyst has received results
+  When they modify the input and start a new analysis
+  Then the previous approval does not apply to the new results
+  And the new results have draft status
 ```
 
-### US-008: Handle Analysis Errors
+## US-008 — Recover from analysis errors
 
-**Related Requirements:** FR-015
+Related: FR-015
 
-**User Story:**
-
-As a Business Analyst,
-I want to receive understandable error messages,
-so that I can recover from failed analysis requests.
-
-**Acceptance Criteria:**
+As a business analyst, I want understandable error messages that let me retry without losing my work.
 
 ```gherkin
-Scenario: Handle API failure
+Scenario: Handle an API failure
   Given valid requirements have been submitted
   When the LLM API returns an error
-  Then the system shall display an appropriate error message
-  And the application shall remain operational
-  And the original input shall be preserved
+  Then an understandable error is displayed
+  And the application remains operational
+  And the original input is kept
 
-Scenario: Handle request timeout
-  Given an analysis request is in progress
+Scenario: Handle a timeout
+  Given an analysis is in progress
   When the configured timeout is exceeded
-  Then the analysis attempt shall be terminated
-  And the user shall receive a timeout notification
-  And the user shall be able to start a new analysis
+  Then the analysis attempt stops
+  And the analyst receives a timeout message
+  And can start a new analysis
 ```
 
-## 3. Acceptance Testing
+## Acceptance testing
 
-Acceptance criteria shall be verified using automated
-or manual tests.
-
-Deterministic application behavior and AI output quality
-shall be evaluated separately.
-
-Automated application tests may use mocked LLM API responses.
-
-AI extraction accuracy, ambiguity detection, and the quality
-of generated requirements shall additionally be evaluated
-using a predefined evaluation dataset.
-
-## 4. Traceability
-
-Each user story is linked to one or more functional
-requirements.
-
-The acceptance criteria provide the foundation for
-subsequent functional test cases and acceptance testing.
+Use automated or manual tests for the criteria above. Mock LLM responses when testing deterministic application behavior; use a reference dataset to evaluate extraction accuracy, ambiguity detection and generated content. See the [traceability matrix](requirements-traceability-matrix.md) and [evaluation plan](kpis-and-success-criteria.md).

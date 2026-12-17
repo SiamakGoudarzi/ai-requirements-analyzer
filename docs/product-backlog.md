@@ -1,118 +1,49 @@
+# Product backlog
 
-# Product Backlog
+Initial MVP priorities and rough relative effort estimates. Story points are not development hours. All stories are still to do.
 
-## 1. Introduction
+## Requirement priorities
 
-This document defines the initial product backlog
-of the AI Requirements Analyzer MVP.
+| Priority | Requirements |
+| --- | --- |
+| Must have | FR-001, FR-002, FR-003, FR-004, FR-005, FR-008, FR-010, FR-011, FR-012, FR-014, FR-015 |
+| Should have | FR-006, FR-007, FR-009, FR-013 |
+| Could have | None assigned |
+| Won't have in the MVP | See the out-of-scope items in the [business analysis](business-analysis.md). |
 
-Requirements are prioritized using the MoSCoW method.
+## Delivery order
 
-Story points represent preliminary relative effort estimates
-rather than fixed development hours.
+| Rank | ID | Story | Priority | Points | Depends on | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | US-001 | Submit and validate requirements | Must | 3 | — | To do |
+| 2 | US-002 | Analyze requirements using AI | Must | 5 | US-001 | To do |
+| 3 | US-006 | Validate and display results | Must | 5 | US-002 | To do |
+| 4 | US-008 | Handle analysis errors | Must | 3 | US-001, US-002 | To do |
+| 5 | US-003 | Generate stories and acceptance criteria | Must | 5 | US-002 | To do |
+| 6 | US-005 | Identify requirement quality issues | Must | 5 | US-002 | To do |
+| 7 | US-007 | Revise and approve requirements | Must | 3 | US-006 | To do |
+| 8 | US-004 | Suggest priorities | Should | 3 | US-002 | To do |
 
-## 2. MoSCoW Prioritization
+Initial estimate: 32 story points. Some Must-have stories also cover Should-have requirements; the Must-have part takes precedence if scope needs to be reduced. See [user stories](user-stories.md) for the acceptance criteria.
 
-| ID | Requirement | Priority |
-|---|---|---|
-| FR-001 | Requirements Input | Must |
-| FR-002 | Input Validation | Must |
-| FR-003 | LLM API Integration | Must |
-| FR-004 | Requirements Classification | Must |
-| FR-005 | User Story Generation | Must |
-| FR-006 | Acceptance Criteria | Should |
-| FR-007 | Prioritization | Should |
-| FR-008 | Ambiguity Detection | Must |
-| FR-009 | Completeness Analysis | Should |
-| FR-010 | Clarification Questions | Must |
-| FR-011 | Output Validation | Must |
-| FR-012 | Result Presentation | Must |
-| FR-013 | Requirements Revision | Should |
-| FR-014 | Human Approval | Must |
-| FR-015 | Error Handling | Must |
+## Epics
 
-## 3. Product Backlog
+| ID | Epic | Stories |
+| --- | --- | --- |
+| EP-001 | Input management | US-001 |
+| EP-002 | AI requirements analysis | US-002, US-003, US-004, US-005 |
+| EP-003 | Output management | US-006 |
+| EP-004 | Human oversight | US-007 |
+| EP-005 | Error handling | US-008 |
 
-| Rank | ID | User Story | Priority | Story Points | Status |
-|---|---|---|---|---|---|
-| 1 | US-001 | Submit and validate requirements | Must | 3 | To Do |
-| 2 | US-002 | Analyze requirements using AI | Must | 5 | To Do |
-| 3 | US-006 | Validate and display analysis results | Must | 5 | To Do |
-| 4 | US-008 | Handle analysis errors | Must | 3 | To Do |
-| 5 | US-003 | Generate user stories and acceptance criteria | Must | 5 | To Do |
-| 6 | US-005 | Identify requirement quality issues | Must | 5 | To Do |
-| 7 | US-007 | Revise and approve requirements | Must | 3 | To Do |
-| 8 | US-004 | Suggest requirement priorities | Should | 3 | To Do |
+Technical work includes credential management, architecture, automated tests, AI evaluation, Docker and documentation. These items will be refined as implementation proceeds.
 
-## 4. Dependencies
+## Definition of done
 
-| User Story | Depends On |
-|---|---|
-| US-001 | None |
-| US-002 | US-001 |
-| US-003 | US-002 |
-| US-004 | US-002 |
-| US-005 | US-002 |
-| US-006 | US-002 |
-| US-007 | US-006 |
-| US-008 | US-001, US-002 |
+Applicable acceptance criteria and functional tests pass, relevant non-functional requirements are verified, code is reviewed, no critical defects remain and no API credentials are exposed. Update the documentation and commit the changes to version control.
 
-## 5. Epics
+## Later releases
 
-| ID | Epic | Related User Stories |
-|---|---|---|
-| EP-001 | Input Management | US-001 |
-| EP-002 | AI Requirements Analysis | US-002, US-003, US-004, US-005 |
-| EP-003 | Output Management | US-006 |
-| EP-004 | Human Oversight | US-007 |
-| EP-005 | Error Handling | US-008 |
+Database storage and analysis history, PDF and Word processing, exports, Jira integration, sign-in and role-based access, and collaboration are outside the first release.
 
-## 6. Quality and Technical Work
-
-The backlog shall also include technical work required
-to satisfy the non-functional requirements, including:
-
-- Secure API credential management
-- Application architecture
-- Automated testing
-- AI quality evaluation
-- Docker configuration
-- Technical documentation
-
-These items will be refined during system design.
-
-## 7. Definition of Done
-
-A development item may be considered done when
-the applicable conditions are fulfilled:
-
-- Acceptance criteria are satisfied.
-- Relevant functional tests pass.
-- Applicable non-functional requirements are verified.
-- Code has been reviewed.
-- No unresolved critical defects remain.
-- No API credentials are exposed.
-- Relevant documentation is updated.
-- Changes are committed to version control.
-
-## 8. Future Backlog
-
-The following enhancements are outside the current MVP:
-
-- Persistent database storage
-- Analysis history
-- PDF and Word document processing
-- Export functionality
-- Jira integration
-- User authentication
-- Role-based access control
-- Multi-user collaboration
-
-## 9. Backlog Refinement
-
-Priorities, dependencies, and story point estimates
-are preliminary.
-
-The backlog will be refined throughout development
-based on technical findings, test results,
-and available development capacity.
+Revisit priorities, dependencies and estimates as technical findings and test results become available.

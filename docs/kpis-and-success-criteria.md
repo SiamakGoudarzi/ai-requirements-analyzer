@@ -1,97 +1,38 @@
+# KPIs and success criteria
 
-# KPIs and Success Criteria
+The main question is whether AI assistance saves the analyst time without sacrificing requirements quality. These are proposed targets for the first evaluation, not achieved results.
 
-## 1. Introduction
+| ID | Metric | Target | How to measure |
+| --- | --- | --- | --- |
+| KPI-001 | Analysis time reduction | ≥ 30% | Compare manual and assisted analysis, including human review, correction and finalization. |
+| KPI-002 | Extraction precision | ≥ 90% | Compare extracted requirements with the reference dataset. |
+| KPI-003 | Extraction recall | ≥ 90% | Compare expected requirements with those identified. |
+| KPI-004 | Structured output compliance | ≥ 95% | Measure schema-valid responses before rejection by the backend. |
+| KPI-005 | P95 analysis response time | ≤ 30 s | Measure successful request durations under benchmark conditions. |
+| KPI-006 | Core logic statement coverage | ≥ 80% | Measure automated test coverage. |
+| KPI-007 | Human approval enforcement | 100% | Check that results cannot be approved without explicit user action. |
+| KPI-008 | API error rate | Monitor | Count failed requests relative to total API requests. |
+| KPI-009 | API resource consumption | Monitor | Record input and output token counts for successful analyses. |
 
-This document defines the business and technical
-success criteria of the AI Requirements Analyzer MVP.
+## Calculations
 
-All target values are proposed objectives and
-must be validated through testing and evaluation.
+- Time reduction (%) = 100 × (manual time − assisted time) / manual time.
+- Precision = TP / (TP + FP).
+- Recall = TP / (TP + FN).
+- F1 = 2 × precision × recall / (precision + recall).
+- Schema compliance (%) = 100 × valid responses / completed non-error responses.
+- API error rate (%) = 100 × failed API requests / total API requests.
 
-## 2. Key Performance Indicators
+TP means correctly matched extracted requirements, FP means unsupported extractions, and FN means expected requirements that were missed. Define matching rules and the treatment of empty denominators before evaluation.
 
-| ID | KPI | Target | Measurement Method |
-|---|---|---|---|
-| KPI-001 | Analysis Time Reduction | >= 30% | Compare manual and AI-assisted analysis time, including human review |
-| KPI-002 | Requirements Extraction Precision | >= 90% | Compare extracted requirements against a reference dataset |
-| KPI-003 | Requirements Extraction Recall | >= 90% | Compare identified requirements against expected requirements |
-| KPI-004 | Structured Output Compliance | >= 95% | Measure schema-compliant responses before application-side rejection |
-| KPI-005 | P95 Analysis Response Time | <= 30 seconds | Measure successful request durations under benchmark conditions |
-| KPI-006 | Core Logic Statement Coverage | >= 80% | Measure automated test coverage |
-| KPI-007 | Human Approval Enforcement | 100% | Verify that results cannot be approved without explicit user action |
-| KPI-008 | API Error Rate | Monitor | Measure failed API requests relative to total API requests |
-| KPI-009 | API Resource Consumption | Monitor | Record input and output token usage per successful analysis |
+## Evaluation approach
 
-## 3. KPI Formulas
+Build a synthetic dataset with clear, ambiguous, incomplete and conflicting requirements, functional and non-functional requirements, and inputs containing multiple requirements. Prepare reference results and assessment criteria before running the evaluation. Record the test environment, model and prompt versions, and sample size so results can be interpreted and repeated.
 
-### 3.1. Analysis Time Reduction
+Use the same reference inputs for the manual and assisted workflows. Include checking, correction and finalization in the assisted time. Test deterministic application behavior separately from the quality of generated content.
 
-Time Reduction (%) =
-((Manual Analysis Time - AI-Assisted Analysis Time)
- / Manual Analysis Time) * 100
+## Release criteria
 
-AI-assisted analysis time includes human review,
-correction, and finalization.
+The MVP is ready when the Must-have requirements and their acceptance criteria are verified, mandatory security and quality requirements are met, the defined business and AI quality targets are achieved, explicit approval is enforced, no critical defects remain, and installation and usage are documented.
 
-### 3.2. Precision
-
-Precision = TP / (TP + FP)
-
-### 3.3. Recall
-
-Recall = TP / (TP + FN)
-
-### 3.4. F1-Score
-
-F1 = 2 * Precision * Recall / (Precision + Recall)
-
-### 3.5. Structured Output Compliance
-
-Compliance Rate (%) =
-(Valid Responses / Completed Non-Error Responses) * 100
-
-### 3.6. API Error Rate
-
-Error Rate (%) =
-(Failed API Requests / Total API Requests) * 100
-
-## 4. Evaluation Methodology
-
-The evaluation shall use a predefined dataset
-containing synthetic business requirements.
-
-The dataset shall include:
-
-- Clear and complete requirements
-- Ambiguous requirements
-- Incomplete requirements
-- Conflicting requirements
-- Functional requirements
-- Non-functional requirements
-- Multiple requirements in a single input
-
-Each evaluation case shall include reference results
-and documented assessment criteria.
-
-Matching rules for extracted and expected requirements
-shall be defined before evaluation.
-
-## 5. Success Criteria
-
-The MVP will be considered successful when:
-
-- All Must-have requirements are implemented and verified.
-- Relevant acceptance criteria are satisfied.
-- Mandatory security and quality requirements are fulfilled.
-- Defined business and AI quality targets are achieved.
-- Human approval remains mandatory.
-- No unresolved critical defects remain.
-- Installation and usage are documented.
-
-## 6. Evaluation Status
-
-No performance benchmarks or AI quality evaluations
-have been performed at this stage.
-
-Results will be documented after implementation.
+No benchmarks or AI quality evaluations have been run yet. Results will be recorded after implementation.

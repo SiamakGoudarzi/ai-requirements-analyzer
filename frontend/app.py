@@ -6,6 +6,7 @@ from frontend.api_client import (
     analyze_requirements,
     BackendAPIError
 )
+from frontend.review import render_review
 
 
 st.set_page_config(
@@ -83,7 +84,9 @@ if st.session_state.last_result is not None:
     st.success("Analysis completed successfully.")
 
     st.subheader("Analysis results")
-    st.caption("AI-generated draft. Analyst review required.")
+    st.caption(
+    "AI-generated analysis. Review the results before approval."
+    )
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -99,7 +102,9 @@ if st.session_state.last_result is not None:
 
     with st.expander("Raw JSON"):
          st.json(analysis)
-
+    
+    render_review(saved_result)
+    
     usage = result.get("usage")
 
     if usage is not None:

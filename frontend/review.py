@@ -4,8 +4,7 @@ from uuid import uuid4
 import streamlit as st
 
 
-def render_review(saved_result: dict) -> None:
-
+def get_review(saved_result: dict) -> dict:
     if "review_id" not in saved_result:
         saved_result["review_id"] = str(uuid4())
 
@@ -16,6 +15,14 @@ def render_review(saved_result: dict) -> None:
             "approved_at": None
         }
     )
+
+    review.setdefault("requirement_edits", {})
+
+    return review
+
+
+def render_review(saved_result: dict) -> None:
+    review = get_review(saved_result)
 
     review_id = saved_result["review_id"]
     confirmation_key = f"confirmed_{review_id}"

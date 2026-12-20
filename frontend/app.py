@@ -8,6 +8,7 @@ from frontend.api_client import (
 )
 from frontend.review import render_review
 from frontend.requirement_editor import render_requirement_editor
+from frontend.export import render_export
 
 
 st.set_page_config(
@@ -107,6 +108,8 @@ if st.session_state.last_result is not None:
     render_requirement_editor(saved_result)
 
     render_review(saved_result)
+    
+    render_export(saved_result)
     
     usage = result.get("usage")
 

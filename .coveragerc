@@ -1,0 +1,12 @@
+[run]
+branch = True
+source =
+    backend
+    frontend
+
+[report]
+show_missing = True
+precision = 2
+
+[html]
+directory = htmlcov

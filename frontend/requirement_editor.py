@@ -71,8 +71,9 @@ def render_requirement_editor(saved_result: dict) -> None:
             reviewed_statement = st.text_area(
                 "Reviewed requirement",
                 value=statement,
-                height=120
-            )
+                height=120,
+                key=f"statement_{editor_key}"
+)
 
             reviewed_priority = st.selectbox(
                 "Reviewed priority",
@@ -80,8 +81,9 @@ def render_requirement_editor(saved_result: dict) -> None:
                 index=priority_options.index(
                     priority or "not_specified"
                 ),
-                format_func=lambda value: PRIORITIES[value]
-            )
+                format_func=lambda value: PRIORITIES[value],
+                 key=f"priority_{editor_key}"
+        )
 
             submitted = st.form_submit_button(
                 "Save changes",

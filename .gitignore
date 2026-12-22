@@ -25,3 +25,6 @@ __pycache__/
 .coverage.*
 htmlcov/
 coverage.xml
+
+# Generated AI evaluation reports
+evaluation/results/
